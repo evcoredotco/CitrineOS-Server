@@ -39,7 +39,7 @@ workflow:
 
 variables:
   # nodejs-base
-  NODE_IMAGE: node:18
+  NODE_IMAGE: node:24
   NODE_PROJECT_DIR: citrineos-core
   # # Node.js build
   NODE_BUILD_DIR: dist
