@@ -1,0 +1,13 @@
+diff --git a/core/src/modules/EVDriver/src/module/module.ts b/core/src/modules/EVDriver/src/module/module.ts
+index 4d70b3c..12d968b 100644
+--- a/core/src/modules/EVDriver/src/module/module.ts
++++ b/core/src/modules/EVDriver/src/module/module.ts
+@@ -271,7 +271,7 @@ export class EVDriverModule extends AbstractModule {
+    * Handle OCPP 2.x requests
+    */
+ 
+-  @AsHandler([OCPPVersion.OCPP2_0_1], OCPP_CallAction.Authorize)
++  @AsHandler(OCPP_2_VER_LIST, OCPP_CallAction.Authorize)
+   protected async _handleAuthorize(
+     message: IMessage<OCPP2_request_types.AuthorizeRequest>,
+     props?: HandlerProperties,

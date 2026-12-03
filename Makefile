@@ -28,6 +28,9 @@ help:
 
 default: server
 
+patch: ## applies patches/citrineos-core to the citrineos-core submodule
+	@./scripts.d/apply-patches.sh
+
 bootstrap: ## is used solely for fulfilling dependencies of the project
 	@./scripts.d/bootstrap.sh
 

@@ -58,6 +58,9 @@ jobs:
             ${{ runner.os }}-build-
             ${{ runner.os }}-
 
+      - name: Apply local patches
+        run: ./scripts.d/apply-patches.sh
+
       - name: Install dependencies
         working-directory: ${{ env.NODE_PROJECT_DIR }}
         run: npm run install-all
@@ -101,6 +104,9 @@ jobs:
             ${{ runner.os }}-build-
             ${{ runner.os }}-
 
+      - name: Apply local patches
+        run: ./scripts.d/apply-patches.sh
+
       - name: Install dependencies
         working-directory: ${{ env.NODE_PROJECT_DIR }}
         run: npm run install-all
@@ -138,6 +144,9 @@ jobs:
             ${{ runner.os }}-build-
             ${{ runner.os }}-
 
+      - name: Apply local patches
+        run: ./scripts.d/apply-patches.sh
+
       - name: Install dependencies
         working-directory: ${{ env.NODE_PROJECT_DIR }}
         run: npm run install-all
@@ -172,6 +181,9 @@ jobs:
             ${{ runner.os }}-build-${{ env.cache-name }}-
             ${{ runner.os }}-build-
             ${{ runner.os }}-
+
+      - name: Apply local patches
+        run: ./scripts.d/apply-patches.sh
 
       - name: Install dependencies
         working-directory: ${{ env.NODE_PROJECT_DIR }}
@@ -210,6 +222,9 @@ jobs:
             ${{ runner.os }}-build-
             ${{ runner.os }}-
 
+      - name: Apply local patches
+        run: ./scripts.d/apply-patches.sh
+
       - name: Install dependencies
         working-directory: ${{ env.NODE_PROJECT_DIR }}
         run: npm run install-all
@@ -241,6 +256,9 @@ jobs:
             ${{ runner.os }}-build-${{ env.cache-name }}-
             ${{ runner.os }}-build-
             ${{ runner.os }}-
+
+      - name: Apply local patches
+        run: ./scripts.d/apply-patches.sh
 
       - name: Install dependencies
         working-directory: ${{ env.NODE_PROJECT_DIR }}
