@@ -28,7 +28,10 @@ jobs:
         id: detect-changes-citrineos
         uses: tj-actions/changed-files@v45
         with:
-          files: ${{ env.NODE_PROJECT_DIR }}/**
+          files: |
+            ${{ env.NODE_PROJECT_DIR }}/**
+            patches/**
+            scripts.d/apply-patches.sh
 
   build:
     runs-on: ubuntu-latest
