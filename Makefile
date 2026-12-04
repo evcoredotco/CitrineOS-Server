@@ -26,31 +26,19 @@ endif
 help:
 	@grep -E '^[a-zA-Z_0-9%-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "${GREEN}%-12s${RESET} %s\n", $$1, $$2}'
 
-default: server
+default: up
 
-bootstrap: ## is used solely for fulfilling dependencies of the project
+bootstrap: ## install the tools the project needs
 	@./scripts.d/bootstrap.sh
 
-setup: bootstrap ## is used to set up a project in an initial state
+setup: bootstrap ## install the CitrineOS dependencies (pnpm)
 	@./scripts.d/setup.sh
 
-update: ## is used to update the project after a fresh pull
-	@echo "is used to update the project after a fresh pull"
-
-up: setup ## is used to start the application
+up: setup ## start CitrineOS and the operator UI with Docker (images pinned to the submodule release)
 	@./scripts.d/server.sh
 
-up-no-docker: setup ## is used to start the application
+up-no-docker: setup ## build CitrineOS and start the OCPP server with Node.js
 	@./scripts.d/server-no-docker.sh
 
-down: ## is used to run the test suite of the application
+down: ## stop the Docker stack
 	@./scripts.d/compose-down.sh
-
-swarn: ## is used to run the test suite of the application
-	@./scripts.d/swarn-up.sh
-
-swarn-down: ## is used for your continuous integration server
-	@docker stack rm citrineos
-
-clean: ## is used to reset the infrastructure o an inditial state
-	@echo "is used to reset the infrastructure o an inditial state"

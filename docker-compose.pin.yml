@@ -1,0 +1,13 @@
+# Pins the CitrineOS images to the release of the citrineos-core submodule.
+# The upstream docker-compose.yml uses the "latest" tag. Keep these tags
+# equal to the submodule tag (see README, "Update CitrineOS").
+services:
+  citrine:
+    image: ghcr.io/citrineos/citrineos-server:v2.1.0
+    pull_policy: missing
+  citrine-ui:
+    image: ghcr.io/citrineos/citrineos-operator-ui:v2.1.0
+    pull_policy: missing
+  citrineos-ocpi:
+    image: ghcr.io/citrineos/citrineos-ocpi:v2.1.0
+    pull_policy: missing

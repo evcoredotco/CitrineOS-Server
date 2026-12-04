@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-
-ROOT=$(pwd)
-
-cd $ROOT/citrineos-core/ ||  exit 0
-
-if [ ! -d $ROOT/citrineos-core/node_modules ]; then
-  npm run install-all
+# Installs the CitrineOS dependencies for a run without Docker.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT/citrineos-core"
+if [ ! -d node_modules ]; then
+	corepack enable
+	pnpm install --frozen-lockfile
 fi
