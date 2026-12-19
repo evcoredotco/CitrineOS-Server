@@ -28,7 +28,7 @@ help:
 
 default: up
 
-bootstrap: ## install the tools the project needs
+bootstrap: ## check that the tools the project needs are installed
 	@./scripts.d/bootstrap.sh
 
 setup: bootstrap ## install the CitrineOS dependencies (pnpm)
