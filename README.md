@@ -12,6 +12,8 @@ Current CitrineOS release: **v2.1.0**.
 - Docker with Docker Compose v2, to run the stack.
 - Node.js 24.16.0 and pnpm 10.19.0 (through `corepack enable`), to build
   CitrineOS without Docker.
+- [bats](https://github.com/bats-core/bats-core), to run the tests of the
+  scripts (`make test-scripts`).
 
 ## Get the code
 
@@ -32,6 +34,7 @@ git submodule update --init
 | `make up`           | Starts CitrineOS and the operator UI with Docker.                      |
 | `make down`         | Stops the Docker stack.                                                |
 | `make up-no-docker` | Builds CitrineOS with pnpm and starts the OCPP server with Node.js.    |
+| `make test-scripts` | Runs the bats tests of the scripts in `scripts.d`.                     |
 | `make help`         | Lists all targets.                                                     |
 
 `make up` uses the upstream `citrineos-core/docker-compose.yml` with

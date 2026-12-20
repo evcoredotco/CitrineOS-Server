@@ -42,3 +42,6 @@ up-no-docker: setup ## build CitrineOS and start the OCPP server with Node.js
 
 down: ## stop the Docker stack
 	@./scripts.d/compose-down.sh
+
+test-scripts: ## run the bats tests of the scripts in scripts.d (needs bats)
+	@bats scripts.d
