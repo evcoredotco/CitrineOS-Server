@@ -1,0 +1,27 @@
+name: Script tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bats:
+    name: bats
+    runs-on: ubuntu-latest
+    steps:
+      # The tests use copies of the scripts and fakes of docker, corepack
+      # and pnpm, so they do not need the CitrineOS submodule.
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # The version is pinned, so a new release cannot break CI.
+      - name: Install bats
+        run: sudo npm install --global bats@1.13.0
+
+      - name: Run the script tests
+        run: make test-scripts
